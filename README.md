@@ -15,7 +15,7 @@ Plan the week's meals from a recipe library and your Ocado shop. Works on phone 
 
 - React + Vite web app (`src/`), hosted on Cloudflare Pages.
 - `functions/api/recipe.ts`: Cloudflare Pages Function that reads recipe data from a web link.
-- Data is stored in Supabase (`supabase/setup.sql` creates the table), one row per kind of data per signed-in user, protected by row level security. Without signing in, data stays in the browser.
+- Data is stored in Supabase, shared by a household (people added by email). Run `supabase/setup.sql` then `supabase/household.sql` once. One row per kind of data per household, protected by row level security. Without signing in, data stays in the browser.
 - Starter recipes live in `src/data/` (one file per meal).
 
 ## Developing

@@ -6,7 +6,9 @@ import { MEALS, type SavedWeek } from '../lib/types';
 import { Icon, Sheet, Top, plural, useNav } from '../ui';
 
 export default function Home() {
-  const { data, update, session, signOut, localOnly } = useStore();
+  const { data, update, session, signOut, localOnly, members, addMember, removeMember } = useStore();
+  const [invite, setInvite] = useState('');
+  const [inviteMsg, setInviteMsg] = useState('');
   const nav = useNav();
   const [repeat, setRepeat] = useState<SavedWeek | null>(null);
 
@@ -108,6 +110,41 @@ export default function Home() {
           ))
         ) : (
           <div className="card muted">Plan a week, then tap "Save this week" on the Week tab to reuse it later.</div>
+        )}
+
+        {session && (
+          <>
+            <h2>Household</h2>
+            <div className="card stack">
+              <p className="muted small">Everyone here sees and edits the same recipes, kitchen, week plan and shopping list. Add someone's email, then send them the app link. They sign in with that email.</p>
+              <div className="list">
+                {members.map((m) => (
+                  <div className="item" key={m}>
+                    <span className="grow">{m}{m === session.user.email?.toLowerCase() && <span className="muted small"> (you)</span>}</span>
+                    {m !== session.user.email?.toLowerCase() && (
+                      <button className="btn small ghost" onClick={async () => { if (!confirm(`Remove ${m} from your household?`)) return; const e = await removeMember(m); nav.toast(e || `${m} removed.`); }}>Remove</button>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="row">
+                <input type="email" placeholder="Their email address" value={invite} onChange={(e) => setInvite(e.target.value)} />
+                <button className="btn" onClick={async () => {
+                  const e = await addMember(invite);
+                  if (e) { setInviteMsg(e); return; }
+                  setInviteMsg('');
+                  nav.toast(`${invite.trim()} added. Now send them the app link.`);
+                  setInvite('');
+                }}>Add</button>
+              </div>
+              {inviteMsg && <p className="red small">{inviteMsg}</p>}
+              <button className="btn ghost" onClick={() => {
+                const text = `I've added you to our Meal helper. Open ${window.location.origin} and sign in with this email address.`;
+                if (navigator.share) navigator.share({ text }).catch(() => {});
+                else navigator.clipboard?.writeText(text).then(() => nav.toast('Invite message copied. Paste it into a text or email.'));
+              }}>Share the app link</button>
+            </div>
+          </>
         )}
 
         <h2>Account</h2>
