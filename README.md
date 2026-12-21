@@ -4,7 +4,7 @@ Plan the week's meals from a recipe library and your Ocado shop. Works on phone 
 
 ## What it does
 
-- **Recipes**: 121 starter recipes (breakfast, lunch, dinner, kids-only), plus your own. Filter by meal, who it's for, gluten-free, time, type and cooking method. Scale servings, edit, favourite or hide.
+- **Recipes**: your own recipes, with two built in to start. Filter by meal, who it's for, gluten-free, time, type and cooking method. Scale servings, edit, favourite or hide.
 - **Kitchen**: "Food I have" (filled from Ocado receipts) and staples. Recipes show what you have and what's missing.
 - **Ocado receipt**: upload the receipt PDF. Food items, quantities and use-by dates are read automatically; non-food items are skipped. Use-by badges only for chilled food, meat, dairy and eggs; jars and sauces get a "once opened" note.
 - **Week**: plan breakfast, lunch and dinner for each day, save a week to repeat it, and export to Google Calendar.
@@ -16,7 +16,7 @@ Plan the week's meals from a recipe library and your Ocado shop. Works on phone 
 - React + Vite web app (`src/`), hosted on Cloudflare Pages.
 - `functions/api/recipe.ts`: Cloudflare Pages Function that reads recipe data from a web link.
 - Data is stored in Supabase, shared by a household (people added by email). Run `supabase/setup.sql` then `supabase/household.sql` once. One row per kind of data per household, protected by row level security. Without signing in, data stays in the browser.
-- Starter recipes live in `src/data/` (one file per meal).
+- Built-in recipes live in `src/data/starter.ts`.
 
 ## Developing
 
