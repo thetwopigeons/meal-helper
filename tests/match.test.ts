@@ -44,3 +44,10 @@ test('scales amounts', () => {
   assert.equal(formatAmount(1, 'tbsp', 1.5), '1½ tbsp');
   assert.equal(formatAmount(2, '', 0.5), '1');
 });
+
+test('either-or ingredients', () => {
+  assert.ok(covers('Vegetable oil', 'vegetable or rapeseed oil'));
+  assert.ok(covers('Rapeseed oil', 'vegetable or rapeseed oil'));
+  assert.ok(!covers('Olive oil', 'vegetable or rapeseed oil'));
+  assert.ok(covers('M&S Chicken Thighs 1kg', 'chicken thighs, boneless and skinless'));
+});

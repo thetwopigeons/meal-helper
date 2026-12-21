@@ -83,6 +83,12 @@ function close(a: string, b: string): boolean {
 
 /** Does the kitchen item `have` cover the recipe ingredient `need`? */
 export function covers(have: string, need: string): boolean {
+  // "vegetable or rapeseed oil": either one will do.
+  const alts = need.split(',')[0].split(/\s+or\s+/i);
+  if (alts.length > 1) {
+    const head = alts[alts.length - 1].trim().split(/\s+/).pop() || '';
+    return alts.some((a) => covers(have, a.trim().split(/\s+/).length === 1 ? `${a.trim()} ${head}` : a));
+  }
   const n = words(need);
   const h = words(have);
   if (!n.length || !h.length) return false;

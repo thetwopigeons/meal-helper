@@ -136,6 +136,8 @@ export function shoppingList(d: AppData, from: string, to: string): ShopLine[] {
     out.push({ id: 's:' + s.name.toLowerCase(), name: s.name, amount: '', from: ['Staple ran out'] });
   }
   for (const e of d.extras) {
+    // Already on the list from a planned meal: don't show it twice.
+    if (e.from && out.some((l) => l.id.startsWith('r:') && l.from.includes(e.from!) && covers(l.name, e.name) && covers(e.name, l.name))) continue;
     const product = [...d.products].reverse().find((p) => covers(p.name, e.name));
     out.push({ id: 'e:' + e.id, name: e.name, amount: formatAmount(e.qty, e.unit), from: e.from ? [e.from] : ['Added by you'], buy: product?.name, extra: e });
   }
